@@ -1,0 +1,52 @@
+import random
+W_SIZE = 10
+H_SIZE = 10
+
+seat_list = []
+for i in range(20):
+    tmp = []
+    for i in range(20):
+        tmp.append(random.choice([0,0,1]))
+    seat_list.append(tmp)
+
+def print_full_seat(li):
+    for k in range(H_SIZE):  #<---------- 여기부터 12/19 다음시간
+
+
+    for i in li:
+        for j in i:
+            if j == 0:
+                print("□", end='')
+            if j == 1:
+                print("■", end='')
+        print()
+
+print_full_seat(seat_list)
+print("====================")
+print("영화관 예매 프로그램")
+print("====================")
+print("0. 종료")
+print("1. 전체 좌석 출력")
+print("2. 예약 가능 좌석 출력")
+print("3. 예약된 좌석 출력")
+print("4. 예약하기")
+print("5. 예약 좌석 취소하기")
+print("6. 통계")
+print("====================")
+
+menu = int(input())
+
+if menu == 0:
+    print("종료입니다.")
+elif menu == 1:
+    print("전체 좌석 출력입니다.")
+elif menu == 2:
+    print("예약 가능 좌석 출력입니다")
+elif menu == 3:
+    print("예약된 좌석 출력입니다 ")
+elif menu == 4:
+    print("예약하기입니다.")
+elif menu == 5:
+    print("예약 좌석 취소하기입니다.")
+elif menu == 6:
+    print("통계입니다.")
