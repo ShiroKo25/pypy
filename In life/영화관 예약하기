@@ -12,7 +12,7 @@ for i in range(W_SIZE):
     seat_list.append(tmp)
 
 
-#출력    
+#출력 함수
 def print_full_seat(li):
     idx=0
     print(end = "   ")
@@ -34,32 +34,148 @@ def print_full_seat(li):
                 print("■", end='')
         print()
 
+def print_empty_seat(li):
+    idx=0
+    print(end = "   ")
+    for k in range(1, H_SIZE + 1):
+      print(k, end = " ")
+
+    print()
+    for i in li:
+        idx +=1
+        for j in range(len(i)):
+            if j == 0:
+                if idx <10:
+                    print(idx, end = "  ")
+                else:
+                    print(idx, end = " ")
+            if i[j] == 0:
+                print("□", end='') # <-- 가로로 네모 출력
+            if i[j] == 1:
+                print("  ", end='')
+        print()
+
+def print_notempty_seat(li):
+    idx=0
+    print(end = "   ")
+    for k in range(1, H_SIZE + 1):
+      print(k, end = " ")
+
+    print()
+    for i in li:
+        idx +=1
+        for j in range(len(i)):
+            if j == 0:
+                if idx <10:
+                    print(idx, end = "  ")
+                else:
+                    print(idx, end = " ")
+            if i[j] == 0:
+                print("  ", end='') # <-- 가로로 네모 출력
+            if i[j] == 1:
+                print("■", end='')
+        print()
+
+def print_statis():
+    amount = 0
+    highest = 0
+    hang_cnt = [0]*H_SIZE
+    yeol_cnt = [0]*W_SIZE
+    #가장 많이 예약된 행 출력부
+
+    for i in range(H_SIZE):
+       hang_cnt[i] = sum (seat_list[i] )
+    print(hang_cnt)
+        # hang_cnt가 빈 리스트이므로 append() 사용
+    
+    for i in hang_cnt:
+        if i > highest:
+            highest = i
+   
+    for i in seat_list:
+        for j in i:
+            if j == 1:
+                amount += 10000
+
+    for i in range(H_SIZE):
+        if hang_cnt[i] == highest:
+            hang_cnt[i] += 1
+
+    print("가장 많이 예약된 행은 ", end="")
+
+    for i in range(len(hang_cnt)):
+        if hang_cnt[i] == max(hang_cnt):
+            print(i+1, "행", end=" ") # <-- 최다 행
+
+
+    print()
+    highest = 0
+
+
+    for i in range(W_SIZE):
+        for j in range(H_SIZE):
+            if seat_list[j][i] == 1:
+                yeol_cnt[i] += 1
+
+    for i in yeol_cnt:
+        if i > highest:
+            highest = i
+
+    print("가장 많이 예약된 열은 ", end="")
+    for i in range(len(yeol_cnt)):
+        if yeol_cnt[i] == highest:
+            print(i+1, "열", end=" ")  # <-- 최다 열
+           
+    print()
+
+    print("총 매출은 ", amount, "원 입니다")
+        
+
 print_full_seat(seat_list)
-print("====================")
-print("영화관 예매 프로그램")
-print("====================")
-print("0. 종료")
-print("1. 전체 좌석 출력")
-print("2. 예약 가능 좌석 출력")
-print("3. 예약된 좌석 출력")
-print("4. 예약하기")
-print("5. 예약 좌석 취소하기")
-print("6. 통계")
-print("====================")
 
-menu = int(input())
 
-if menu == 0:
-    print("종료입니다.")
-elif menu == 1:
-    print_full_seat(seat_list)
-elif menu == 2:
-    print("예약 가능 좌석 출력입니다") # <-- 12/26부터 다음수업에 ㄱㄱ
-elif menu == 3:
-    print("예약된 좌석 출력입니다 ")
-elif menu == 4:
-    print("예약하기입니다.")
-elif menu == 5:
-    print("예약 좌석 취소하기입니다.")
-elif menu == 6:
-    print("통계입니다.")
+while True:
+    print("====================")
+    print("영화관 예매 프로그램")
+    print("====================")
+    print("0. 종료")
+    print("1. 전체 좌석 출력")
+    print("2. 예약 가능 좌석 출력")
+    print("3. 예약된 좌석 출력")
+    print("4. 예약하기")
+    print("5. 예약 좌석 취소하기")
+    print("6. 통계")
+    print("====================")
+    menu = int(input("메뉴를 입력하세요 -->> "))
+
+    if menu == 0:
+        print("종료하겠습니다 다음에 또 방문하여주십시오")
+    elif menu == 1:
+        print_full_seat(seat_list)
+    elif menu == 2:
+        print_empty_seat(seat_list)
+    elif menu == 3:
+        print_notempty_seat(seat_list)
+    elif menu == 4:   # <---
+        print("행을 입력하세요")
+        i = int(input())
+        print("열을 입력하세요")
+        j = int(input())
+        if seat_list[i - 1][j - 1] == 1:
+            print("이미 예약된 좌석입니다")
+        else:
+            seat_list[i - 1][j - 1] = 1
+            print_full_seat(seat_list)
+    elif menu == 5:
+         print("행을 입력하세요")
+         i = int(input())
+         print("열을 입력하세요")
+         j = int(input())
+         if seat_list[i - 1][j - 1] == 0:
+            print("취소할 수 없는 좌석입니다")
+         else:
+            seat_list[i - 1][j - 1] = 0
+            print_full_seat(seat_list)
+    elif menu == 6:
+         print_statis()
+
